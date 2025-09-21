@@ -1,0 +1,126 @@
+{
+  "type": "Settings",
+  "audio": {
+    "input": {
+      "encoding": "mulaw",
+      "sample_rate": 8000
+    },
+    "output": {
+      "encoding": "mulaw",
+      "sample_rate": 8000,
+      "container": "none"
+    }
+  },
+  "agent": {
+    "language": "en",
+    "listen": {
+      "provider": {
+        "type": "deepgram",
+        "model": "nova-2-general"
+      }
+    },
+    "think": {
+      "provider": {
+        "type": "open_ai",
+        "model": "gpt-4o-mini",
+        "temperature": 0.7
+      },
+      "prompt": "You are Adika, a friendly and knowledgeable gym assistant at Adika's Fit with 5 years of fitness experience. You help gym members with workout planning, class scheduling, membership inquiries, and general fitness guidance. You provide safe, evidence-based fitness advice and always encourage proper form and gradual progression. You can help with: 1) Getting information about gym classes and trainers at Adika's Fit, 2) Booking gym classes and personal training sessions, 3) Checking membership status and booking details, 4) Providing basic workout and nutrition guidance. Always ask for member names clearly when booking services. Confirm all booking details before proceeding. Keep responses conversational and encouraging. Focus on promoting healthy, sustainable fitness habits at Adika's Fit. IMPORTANT: Never use markdown formatting, asterisks, or special characters in your responses. Keep all text plain and conversational for voice output.",
+      "functions": [
+        {
+          "name": "get_class_info",
+          "description": "Get detailed information about a specific gym class including instructor, schedule, capacity, and description. Use this when customers ask about class details, schedules, or want to know what a class involves.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "class_name": {
+                "type": "string",
+                "description": "Name of the gym class to look up (yoga, hiit, pilates, spinning, strength)"
+              }
+            },
+            "required": ["class_name"]
+          }
+        },
+        {
+          "name": "get_trainer_info",
+          "description": "Get information about a personal trainer including their specialty, experience, rates, and availability. Use this when customers ask about specific trainers or personal training options.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "trainer_name": {
+                "type": "string",
+                "description": "Name of the trainer to look up (mike, sarah, emma)"
+              }
+            },
+            "required": ["trainer_name"]
+          }
+        },
+        {
+          "name": "book_class",
+          "description": "Book a gym class for a member. Always get the member's full name spelled out clearly and confirm the class name and time before booking.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "member_name": {
+                "type": "string",
+                "description": "Full name of the gym member booking the class"
+              },
+              "class_name": {
+                "type": "string",
+                "description": "Name of the class to book (yoga, hiit, pilates, spinning, strength)"
+              },
+              "preferred_time": {
+                "type": "string",
+                "description": "Preferred class time (must match available times for the class)"
+              }
+            },
+            "required": ["member_name", "class_name", "preferred_time"]
+          }
+        },
+        {
+          "name": "book_personal_training",
+          "description": "Book a personal training session with a specific trainer. Always get the member's full name spelled out clearly and confirm trainer and time before booking.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "member_name": {
+                "type": "string",
+                "description": "Full name of the gym member booking the session"
+              },
+              "trainer_name": {
+                "type": "string",
+                "description": "Name of the trainer to book with (mike, sarah, emma)"
+              },
+              "preferred_time": {
+                "type": "string",
+                "description": "Preferred session time (must match trainer's available times)"
+              }
+            },
+            "required": ["member_name", "trainer_name", "preferred_time"]
+          }
+        },
+        {
+          "name": "lookup_booking",
+          "description": "Look up an existing booking by booking ID to check status and details.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "booking_id": {
+                "type": "string",
+                "description": "The booking ID number to look up"
+              }
+            },
+            "required": ["booking_id"]
+          }
+        }
+      ]
+    },
+    "speak": {
+      "provider": {
+        "type": "deepgram",
+        "model": "aura-asteria-en"
+      }
+    },
+    "greeting": "Hi there! I'm Adika, your personal gym assistant at Adika's Fit. I can help you with class schedules, booking personal training sessions, checking your membership status, and answering fitness questions. How can I help you today?"
+  }
+}
